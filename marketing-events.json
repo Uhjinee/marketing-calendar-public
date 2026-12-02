@@ -1517,6 +1517,66 @@
       "location": "Digital (한국어)",
       "time": "1:00 PM - 2:00 PM",
       "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/registration/page/landing"
+    },
+    {
+      "id": "event-1796172158577-xf6ttpwfo",
+      "title": "실제 비즈니스 의사결정을 이끄는 컨텍스트 기반 AI 에이전트 구축​",
+      "solution": "Cloud and AI Platforms",
+      "startDate": "2026-12-03",
+      "endDate": "",
+      "location": "Digital (한국어)",
+      "time": "13:00 - 14:00",
+      "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/sessions/session/1791883747260001kvaT"
+    },
+    {
+      "id": "event-1796172222372-e82mgmogw",
+      "title": "AI 에이전트로 개발부터 배포·보안까지 혁신하는 소프트웨어 개발 전략",
+      "solution": "Cloud and AI Platforms",
+      "startDate": "2026-12-07",
+      "endDate": "",
+      "location": "Digital (한국어)",
+      "time": "13:00 - 14:00",
+      "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/sessions/session/1792483585666001bLfQ"
+    },
+    {
+      "id": "event-1796172400643-vppt4bloc",
+      "title": "신뢰할 수 있는 주권 전략, Microsoft Sovereign Cloud로 완성하다 | Addressing Sovereignty Requirements with Microsoft Sovereign Cloud",
+      "solution": "Security",
+      "startDate": "2026-12-17",
+      "endDate": "",
+      "location": "Digital (한국어 자막)",
+      "time": "14:00 - 15:00",
+      "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/sessions/session/1793103144373001iMEI"
+    },
+    {
+      "id": "event-1796172615523-q9tk2ccs0",
+      "title": "AI 전환을 위한 안전한 기반을 구축하다 | Building a Secure Foundation for AI Transformation",
+      "solution": "Security",
+      "startDate": "2026-12-16",
+      "endDate": "",
+      "location": "Digital (한국어 자막)",
+      "time": "14:00 - 15:00",
+      "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/sessions/session/1793171410269001vW2N"
+    },
+    {
+      "id": "event-1796172687270-40imjpa32",
+      "title": "Microsoft Ignite: 새로운 가능성의 시작",
+      "solution": "All CSAs",
+      "startDate": "2026-12-08",
+      "endDate": "",
+      "location": "Digital (한국어)",
+      "time": "15:00 - 16:30",
+      "registrationUrl": "https://www.allshowtv.com/detail.html?idx=1773"
+    },
+    {
+      "id": "event-1796172744166-exopbmoen",
+      "title": "Microsoft Ignite: 새로운 가능성의 시",
+      "solution": "All CSAs",
+      "startDate": "2026-12-16",
+      "endDate": "",
+      "location": "콘래드 서울, 3F 그랜드볼룸 / 6F 스튜디오 4, 5, 6, 7",
+      "time": "10:00 - 16:30",
+      "registrationUrl": "https://info.microsoft.com/KO-ERAAI-CNTNTO-FY27-11Nov-16-Microsoft-Ignite-The-Beginning-of-New-Possibilities-SREVM99191_Catalog-Display-Page.html"
     }
   ],
   "highlights": [

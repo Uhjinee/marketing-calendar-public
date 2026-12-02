@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=20261202-1" />
 </head>
 <body>
   <div class="page">
@@ -30,15 +30,26 @@
 </div>
       </header>
 
-      <div class="filters" id="filterBar" aria-label="Solution filters"></div>
+      <div class="filter-controls">
+        <div class="filter-toolbar">
+          <button class="filter-reset active" id="resetFiltersBtn" type="button" aria-label="전체 보기" aria-pressed="true"><span class="filter-label">전체 보기</span></button>
+          <div class="filters" id="filterBar" role="group" aria-label="솔루션 다중 선택" aria-describedby="filterStatus"></div>
+          <span class="filter-status" id="filterStatus" role="status">전체 보기 중</span>
+        </div>
+        <p class="filter-note">관심 있는 솔루션을 선택하세요. 복수 선택 가능</p>
+      </div>
       <div class="search-bar" aria-label="Search events">
-        <input id="searchInput" type="search" placeholder="검색 (현재 필터/월 기준)" />
-        <div class="search-meta" id="searchMeta">현재 필터/월 기준 검색</div>
+        <input id="searchInput" type="search" placeholder="행사명 또는 장소 검색" aria-label="행사명 또는 장소 검색" aria-describedby="searchMeta" />
+        <div class="search-meta" id="searchMeta" role="status">현재 월과 선택한 솔루션에서 검색합니다.</div>
       </div>
 
 
       <div class="content-layout">
         <section class="calendar-shell" aria-label="Calendar">
+          <p class="calendar-legend">
+            <span class="calendar-legend-dot" aria-hidden="true"></span>
+            <span>Multi-Solution · 솔루션 공통 행사</span>
+          </p>
           <div class="weekday-row">
           <div class="weekday">Sun</div>
           <div class="weekday">Mon</div>
@@ -125,7 +136,7 @@
     </div>
   </div>
 
-  <script type="module" src="./main.js?v=20261030-1"></script>
+  <script type="module" src="./main.js?v=20261202-1"></script>
   <p class="external-note">
   본 페이지는 외부 공개용 행사 일정이며, 일정 및 세부 정보는 변경될 수 있습니다.
 </p>

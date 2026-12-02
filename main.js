@@ -5,6 +5,8 @@ const SOLUTIONS = [
   "Security",
   "All CSAs",
 ];
+const ALL_CSAS = "All CSAs";
+const SELECTABLE_SOLUTIONS = SOLUTIONS.filter(sol => sol !== ALL_CSAS);
 
 const SOLUTION_LABEL = {
   "AI Business Solutions": "Copilot",
@@ -23,6 +25,8 @@ const SOLUTION_COLOR = {
 const monthTitleEl = document.getElementById("monthTitle");
 const calendarGridEl = document.getElementById("calendarGrid");
 const filterBarEl = document.getElementById("filterBar");
+const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+const filterStatusEl = document.getElementById("filterStatus");
 const searchInput = document.getElementById("searchInput");
 const searchMetaEl = document.getElementById("searchMeta");
 const highlightListEl = document.getElementById("highlightList");
@@ -49,7 +53,8 @@ let allEvents = [];
 let highlights = [];
 let onDemand = [];
 let quickLinks = [];
-let activeFilters = new Set(SOLUTIONS);
+let activeFilters = new Set(SELECTABLE_SOLUTIONS);
+let showAllSolutions = true;
 let searchQuery = "";
 let currentDate = new Date(); // month being shown
 
@@ -104,49 +109,44 @@ function getCalendarGrid(year, monthIndex){ // monthIndex 0-11
 
 function setPillActive(el, solution, active){
   el.classList.toggle("active", active);
-  if (active){
-    el.style.background = SOLUTION_COLOR[solution];
-  } else {
-    el.style.background = "var(--card)";
-    el.style.color = "var(--foreground)";
-    el.style.borderColor = "var(--border)";
-  }
+  el.setAttribute("aria-pressed", String(active));
+  el.style.setProperty("--filter-color", SOLUTION_COLOR[solution] || "var(--foreground)");
 }
 
 function renderFilters(){
   filterBarEl.innerHTML = "";
-  SOLUTIONS.forEach(sol => {
+  resetFiltersBtn.classList.toggle("active", showAllSolutions);
+  resetFiltersBtn.setAttribute("aria-pressed", String(showAllSolutions));
+  filterStatusEl.textContent = showAllSolutions
+    ? "전체 보기 중"
+    : `솔루션 ${activeFilters.size}개 선택됨`;
+  SELECTABLE_SOLUTIONS.forEach(sol => {
     const pill = document.createElement("button");
     pill.type = "button";
     pill.className = "filter-pill";
-    pill.textContent = SOLUTION_LABEL[sol] || sol;
-
-    const PRIMARY_SOLUTIONS = [
-      "AI Business Solutions",
-      "Cloud and AI Platforms",
-      "Security",
-    ];
-    const ALL_CSAS = "All CSAs";
-    
-    const anyPrimaryOn = PRIMARY_SOLUTIONS.some(s => activeFilters.has(s));
-
-    const isActive =
-      sol === ALL_CSAS
-      ? anyPrimaryOn || activeFilters.has(ALL_CSAS)
-      : activeFilters.has(sol);
-    
+    pill.setAttribute("aria-label", SOLUTION_LABEL[sol] || sol);
+    const label = document.createElement("span");
+    label.className = "filter-label";
+    label.textContent = SOLUTION_LABEL[sol] || sol;
+    pill.appendChild(label);
+    const isActive = !showAllSolutions && activeFilters.has(sol);
     setPillActive(pill, sol, isActive);
 
     pill.addEventListener("click", () => {
-      if (activeFilters.has(sol)) activeFilters.delete(sol);
-      else activeFilters.add(sol);
-
-      // if user turned everything off, turn everything back on
-      if (activeFilters.size === 0){
-        SOLUTIONS.forEach(s => activeFilters.add(s));
+      const hadFocus = document.activeElement === pill;
+      if (showAllSolutions){
+        showAllSolutions = false;
+        activeFilters = new Set([sol]);
+      } else if (activeFilters.has(sol)){
+        activeFilters.delete(sol);
+        showAllSolutions = activeFilters.size === 0;
+      } else {
+        activeFilters.add(sol);
       }
+      if (showAllSolutions) activeFilters = new Set(SELECTABLE_SOLUTIONS);
       renderFilters();
       renderCalendar();
+      if (hadFocus) filterBarEl.children[SELECTABLE_SOLUTIONS.indexOf(sol)].focus();
     });
 
     filterBarEl.appendChild(pill);
@@ -219,23 +219,9 @@ function renderCalendar(){
   const monthIndex = currentDate.getMonth();
   const days = getCalendarGrid(year, monthIndex);
 
-  // Filter events by solution (All CSAs conditional always-on)
-  const PRIMARY_SOLUTIONS = [
-    "AI Business Solutions",
-    "Cloud and AI Platforms",
-    "Security",
-  ];
-  const ALL_CSAS = "All CSAs";
-  
-  const anyPrimaryOn = PRIMARY_SOLUTIONS.some(sol => activeFilters.has(sol));
-
-  const events = allEvents.filter(ev => {
-    if (ev.solution === ALL_CSAS) {
-      // 다른 솔루션이 하나라도 켜져 있으면 자동 포함
-      return anyPrimaryOn || activeFilters.has(ALL_CSAS);
-    }
-    return activeFilters.has(ev.solution);
-  });
+  const events = allEvents.filter(ev =>
+    ev.solution === ALL_CSAS || activeFilters.has(ev.solution)
+  );
 
   const searchedEvents = searchQuery
     ? events.filter(ev => {
@@ -256,7 +242,7 @@ function renderCalendar(){
     if (searchQuery && !matchesThisMonth){
       searchMetaEl.textContent = "검색 결과가 없습니다. 필터를 조정해 보세요.";
     } else {
-      searchMetaEl.textContent = "현재 필터/월 기준 검색";
+      searchMetaEl.textContent = "현재 월과 선택한 솔루션에서 검색합니다.";
     }
   }
 
@@ -466,6 +452,12 @@ async function loadEvents(){
 }
 
 function attachEvents(){
+  resetFiltersBtn.addEventListener("click", () => {
+    showAllSolutions = true;
+    activeFilters = new Set(SELECTABLE_SOLUTIONS);
+    renderFilters();
+    renderCalendar();
+  });
   prevBtn.addEventListener("click", () => {
     currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth()-1, 1);
     renderCalendar();

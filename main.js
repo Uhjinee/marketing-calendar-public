@@ -32,6 +32,9 @@ const searchMetaEl = document.getElementById("searchMeta");
 const highlightListEl = document.getElementById("highlightList");
 const onDemandListEl = document.getElementById("onDemandList");
 const quickLinkListEl = document.getElementById("quickLinkList");
+const participationGuidesEl = document.getElementById("participationGuides");
+const registrationHelpBtn = document.getElementById("registrationHelpBtn");
+const registrationDialog = document.getElementById("registrationDialog");
 
 const prevBtn = document.getElementById("prevMonthBtn");
 const nextBtn = document.getElementById("nextMonthBtn");
@@ -349,7 +352,22 @@ function byDisplayOrder(items){
   });
 }
 
+function getDiscoveryGuide(item){
+  if (!URL.canParse(item.url)) return null;
+  const url = new URL(item.url);
+  if (url.protocol !== "https:" || url.hostname !== "events.microsoft.com" ||
+      url.pathname.replace(/\/+$/, "") !== "/flow/microsoft/microsoftds/catalog/page/unauthsession"){
+    return null;
+  }
+  const paragraphs = (item.description || "").split(/\r?\n/).map(text => text.trim()).filter(Boolean);
+  if (paragraphs.length < 2) return null;
+  return { introduction: paragraphs[0], details: paragraphs.slice(1) };
+}
+
 function renderSidebar(){
+  if (registrationDialog.open) registrationDialog.close();
+  participationGuidesEl.replaceChildren();
+  registrationHelpBtn.hidden = true;
   if (highlightListEl){
     highlightListEl.innerHTML = "";
     const highlightColors = [
@@ -359,6 +377,7 @@ function renderSidebar(){
       "var(--sol-security)",
     ];
     byDisplayOrder(highlights).forEach((item, index) => {
+      const guide = getDiscoveryGuide(item);
       const card = document.createElement("article");
       card.className = "highlight-card";
       card.style.borderLeftColor = SOLUTION_COLOR[item.solution] || highlightColors[index % highlightColors.length];
@@ -373,11 +392,48 @@ function renderSidebar(){
 
       const desc = document.createElement("div");
       desc.className = "highlight-description";
-      desc.textContent = item.description || "";
+      desc.textContent = guide ? guide.introduction : (item.description || "");
 
       card.append(title, meta);
       if (item.description) card.appendChild(desc);
-      if (item.url){
+      if (guide){
+        const detail = document.createElement("section");
+        detail.className = "participation-guide";
+        const heading = document.createElement("h2");
+        heading.id = `discovery-registration-${index + 1}`;
+        heading.tabIndex = -1;
+        heading.textContent = item.title || "Discovery Sessions";
+        detail.setAttribute("aria-labelledby", heading.id);
+        const detailMeta = meta.cloneNode(true);
+        detail.append(heading, detailMeta);
+        guide.details.forEach(text => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = text;
+          detail.appendChild(paragraph);
+        });
+        const externalLink = document.createElement("a");
+        externalLink.className = "sidebar-link";
+        externalLink.href = item.url;
+        externalLink.target = "_blank";
+        externalLink.rel = "noreferrer";
+        externalLink.textContent = "통합 등록 페이지로 이동 ❯";
+        detail.appendChild(externalLink);
+        participationGuidesEl.appendChild(detail);
+        registrationHelpBtn.hidden = false;
+
+        const guideButton = document.createElement("button");
+        guideButton.type = "button";
+        guideButton.className = "sidebar-link registration-link";
+        guideButton.setAttribute("aria-haspopup", "dialog");
+        guideButton.setAttribute("aria-controls", "registrationDialog");
+        guideButton.setAttribute("aria-label", `${item.title || "Discovery Sessions"} 등록 방법 보기`);
+        guideButton.textContent = "Discovery 등록 방법 보기";
+        guideButton.addEventListener("click", () => {
+          registrationDialog.showModal();
+          heading.focus();
+        });
+        card.appendChild(guideButton);
+      } else if (item.url){
         const a = document.createElement("a");
         a.className = "sidebar-link";
         a.href = item.url;
@@ -452,6 +508,28 @@ async function loadEvents(){
 }
 
 function attachEvents(){
+  registrationHelpBtn.addEventListener("click", () => registrationDialog.showModal());
+  registrationDialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const controls = [...registrationDialog.querySelectorAll("button, a[href]")];
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement.tabIndex < 0)){
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last){
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  registrationDialog.addEventListener("click", (event) => {
+    if (event.target !== registrationDialog) return;
+    const bounds = registrationDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom){
+      registrationDialog.close();
+    }
+  });
   resetFiltersBtn.addEventListener("click", () => {
     showAllSolutions = true;
     activeFilters = new Set(SELECTABLE_SOLUTIONS);

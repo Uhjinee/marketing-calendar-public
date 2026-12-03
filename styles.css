@@ -53,7 +53,11 @@ a:hover { text-decoration: underline; }
   margin: 0;
 }
 
-.header-actions { display: flex; gap: 10px; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.registration-help { background: var(--card); font-weight: 600; }
+.registration-help[hidden] { display: none; }
+.registration-help:focus-visible,
+.registration-dialog button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
 .icon-btn {
   width: 36px;
@@ -397,6 +401,33 @@ a:hover { text-decoration: underline; }
 }
 
 /* Calendar + sidebar layout */
+.registration-dialog {
+  width: min(620px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+  overflow: auto;
+}
+.registration-dialog::backdrop { background: rgba(0,0,0,0.35); }
+.registration-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.registration-dialog-heading h2 { margin: 0; font-size: 20px; line-height: 1.6; }
+.registration-dialog-heading form { margin: 0; flex-shrink: 0; }
+.registration-dialog-heading h2:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.participation-guides { display: grid; gap: 18px; margin-top: 20px; }
+.participation-guide {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.participation-guide h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.5; scroll-margin-top: 24px; }
+.participation-guide p { margin: 12px 0; font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.participation-guide h2:focus-visible,
+.sidebar-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+.registration-link { padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer; text-align: left; }
+.registration-link:hover { text-decoration: underline; }
 .content-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
@@ -486,4 +517,6 @@ a:hover { text-decoration: underline; }
 @media (max-width: 768px) {
   .sidebar { display: flex; }
   .content-layout { gap: 14px; }
+  .registration-dialog { padding: 20px; }
+  .participation-guide h2 { font-size: 16px; }
 }

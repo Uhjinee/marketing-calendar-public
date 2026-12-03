@@ -1570,38 +1570,48 @@
     },
     {
       "id": "event-1796172744166-exopbmoen",
-      "title": "Microsoft Ignite: 새로운 가능성의 시",
+      "title": "Microsoft Ignite: 새로운 가능성의 시작",
       "solution": "All CSAs",
       "startDate": "2026-12-16",
       "endDate": "",
       "location": "콘래드 서울, 3F 그랜드볼룸 / 6F 스튜디오 4, 5, 6, 7",
       "time": "10:00 - 16:30",
       "registrationUrl": "https://info.microsoft.com/KO-ERAAI-CNTNTO-FY27-11Nov-16-Microsoft-Ignite-The-Beginning-of-New-Possibilities-SREVM99191_Catalog-Display-Page.html"
+    },
+    {
+      "id": "event-1796265881223-5ydox2e50",
+      "title": "AI 확장 전 반드시 알아야 할 비용 전략",
+      "solution": "AI Business Solutions",
+      "startDate": "2026-12-18",
+      "endDate": "",
+      "location": "Digital (한국어)",
+      "time": "1:00 PM- 2:00 PM",
+      "registrationUrl": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/unauthsession?tab.deliverymethod=deliverymethod_live&search.deliverylanguages=option_1790267176130"
     }
   ],
   "highlights": [
     {
-      "title": "실제 비즈니스 의사결정을 이끄는 컨텍스트 기반 AI 에이전트 구축",
-      "solution": "Cloud and AI Platforms",
+      "title": "Microsoft Ignite: 새로운 가능성의 시작 | 핵심으로 먼저 만나는 Ignite 2026",
+      "solution": "All CSAs",
       "metaText": "Webinar",
-      "description": "비즈니스 맥락과 조직 지식, 데이터를 하나로 연결하는 통합형 인텔리전스 계층을 구축하여 더 정확한 의사결정을 촉진하세요.",
-      "url": "https://events.microsoft.com/flow/microsoft/microsoftds/registration/page/landing",
+      "description": "AI와 에이전트가 바꾸는 새로운 업무 환경과 비즈니스의 가능성을 만나보세요. Microsoft Ignite의 수많은 발표 중 꼭 알아야 할 핵심을 국내 기업의 관점에서 살펴보고, 2027년 우리 조직의 AI 전략과 우선순위를 그려보세요.",
+      "url": "https://www.allshowtv.com/detail.html?idx=1773",
       "displayOrder": 0
     },
     {
-      "title": "AI 확장 전 반드시 알아야 할 비용 전략",
-      "solution": "AI Business Solutions",
-      "metaText": "Webinar",
-      "description": "AI 비용과 토큰 소비에 영향을 미치는 요인을 이해하세요. 사용량이 확대되는 상황에서도 비용을 체계적으로 관리하고 지출을 예측하는 방법을 알아봅니다.",
-      "url": "https://events.microsoft.com/flow/microsoft/microsoftds/registration/page/landing",
+      "title": "Microsoft Ignite: 새로운 가능성의 시작 | 현장에서 직접 경험하는 Ignite 2026",
+      "solution": "All CSAs",
+      "metaText": "In-Person Event",
+      "description": "AI Platform, Copilot & Agents, Security 분야의 인사이트부터 실제 업무에 적용해 보는 핸즈온까지, AI가 만들어 갈 새로운 가능성을 현장에서 직접 만나보세요.",
+      "url": "https://info.microsoft.com/KO-ERAAI-CNTNTO-FY27-11Nov-16-Microsoft-Ignite-The-Beginning-of-New-Possibilities-SREVM99191_Catalog-Display-Page.html",
       "displayOrder": 1
     },
     {
-      "title": "Microsoft Ignite",
+      "title": "Discovery Sessions | 관심 있는 AI 세션을 골라 만나보세요",
       "solution": "All CSAs",
       "metaText": "Webinar",
-      "description": "다가올 미래를 먼저 만나고, 새로운 가능성을 현실로 만들어 보세요. Microsoft Ignite에서 새로운 지평을 열어 가는 아이디어와 기술, 사람들을 직접 만나보세요.",
-      "url": "https://ignite.microsoft.com/en-US/home",
+      "description": "AI가 우리 비즈니스에 어떤 변화를 만들 수 있을지 Microsoft Discovery Sessions에서 확인해 보세요. 다양한 AI 주제와 실제 활용 아이디어를 살펴보고, 지금 우리 조직에 필요한 세션을 골라 참여해 보세요.\n통합 등록 페이지에 접속해 로그인한 뒤 [Discovery Session 찾기]를 선택하세요. 진행 언어·자막 언어·제품 등 원하는 조건으로 세션을 찾고, 관심 있는 세션의 [세션 선택] 버튼을 누르면 등록이 완료됩니다. 여러 세션을 한 번에 선택할 수도 있으며, 등록 후에는 각 세션별 확인 메일을 받아보실 수 있습니다.",
+      "url": "https://events.microsoft.com/flow/microsoft/microsoftds/catalog/page/unauthsession?tab.deliverymethod=deliverymethod_live&search.deliverylanguages=option_1790267176130",
       "displayOrder": 2
     }
   ],
